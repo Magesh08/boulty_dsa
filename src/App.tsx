@@ -3,6 +3,8 @@ import {
   BookOpen,
   Box,
   CheckCircle2,
+  Code2,
+  Layers,
   Loader2,
   Menu,
   Palette,
@@ -17,6 +19,7 @@ import { CurriculumSidebar } from './components/CurriculumSidebar';
 import { LessonContentPane } from './components/LessonContentPane';
 import { CodeEditorPane } from './components/CodeEditorPane';
 import { PythonDebuggerPanel } from './components/PythonDebuggerPanel';
+import { StepExplanationPanel } from './components/StepExplanationPanel';
 import { THEMES, useTheme } from './context/ThemeContext';
 
 const STORAGE_KEY = 'dsa_macha_completed_topics_v1';
@@ -46,6 +49,7 @@ export function App() {
   const [isDebugCodeLoaded, setIsDebugCodeLoaded] = useState(false);
 
   const [centerMode, setCenterMode] = useState<'lesson' | 'debugger'>('lesson');
+  const [rightPaneTab, setRightPaneTab] = useState<'explanation' | 'editor'>('editor');
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const [runtimeStatus, setRuntimeStatus] = useState<RuntimeStatusEvent>(() =>
@@ -171,6 +175,7 @@ export function App() {
       setIsExecuting(true);
       setIsPlaying(false);
       setCenterMode('debugger');
+      setRightPaneTab('explanation');
       try {
         const trace = await pythonRunner.traceCode(sourceCode, stdinText, 650);
         setTraceResult(trace);
@@ -274,6 +279,78 @@ export function App() {
 
         {/* Center View Switcher + Theme Picker + Runtime Indicator */}
         <div className="flex items-center gap-2.5">
+          {/* Center Mode Switcher */}
+          <div className="ui-elevated ui-border flex items-center gap-1 rounded-xl border p-1 shadow-sm">
+            <button
+              type="button"
+              onClick={() => {
+                setCenterMode('lesson');
+                setRightPaneTab('editor');
+                setIsPlaying(false);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-bold transition"
+              style={
+                centerMode === 'lesson'
+                  ? {
+                      backgroundColor: 'var(--accent)',
+                      borderColor: 'var(--accent)',
+                      color: '#ffffff',
+                      boxShadow: '0 2px 8px var(--accent-soft)',
+                    }
+                  : {
+                      borderColor: 'transparent',
+                      color: 'var(--text-secondary)',
+                    }
+              }
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Learn & Solutions</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setCenterMode('debugger');
+                setRightPaneTab('explanation');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-bold transition"
+              style={
+                centerMode === 'debugger'
+                  ? {
+                      backgroundColor: 'var(--warn)',
+                      borderColor: 'var(--warn)',
+                      color: '#ffffff',
+                      boxShadow: '0 2px 10px var(--warn-soft)',
+                    }
+                  : {
+                      backgroundColor: 'var(--warn-soft)',
+                      borderColor: 'var(--warn-border)',
+                      color: 'var(--warn-text)',
+                    }
+              }
+            >
+              <Box className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">3D View</span>
+              {traceResult && traceResult.steps.length > 0 && (
+                <span
+                  className="rounded-full px-1.5 py-0.5 font-mono text-[11px] font-bold leading-none"
+                  style={
+                    centerMode === 'debugger'
+                      ? {
+                          backgroundColor: 'rgba(255, 255, 255, 0.24)',
+                          color: '#ffffff',
+                        }
+                      : {
+                          backgroundColor: 'var(--warn)',
+                          color: '#ffffff',
+                        }
+                  }
+                >
+                  {traceResult.steps.length}
+                </span>
+              )}
+            </button>
+          </div>
+
           {/* Theme Picker */}
           <div className="ui-subtle ui-border hidden items-center gap-1 rounded-lg border px-2 py-1 sm:flex">
             <Palette className="ui-text-muted mr-1 h-3.5 w-3.5" />
@@ -297,55 +374,6 @@ export function App() {
                 </button>
               );
             })}
-          </div>
-
-          <div className="ui-subtle ui-border flex rounded-lg border p-0.5">
-            <button
-              type="button"
-              onClick={() => {
-                setCenterMode('lesson');
-                setIsPlaying(false);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition"
-              style={
-                centerMode === 'lesson'
-                  ? {
-                      backgroundColor: 'var(--accent-soft)',
-                      color: 'var(--accent-text)',
-                    }
-                  : { color: 'var(--text-muted)' }
-              }
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Learn & Solutions</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setCenterMode('debugger')}
-              className="inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition"
-              style={
-                centerMode === 'debugger'
-                  ? {
-                      backgroundColor: 'var(--warn-soft)',
-                      color: 'var(--warn-text)',
-                    }
-                  : { color: 'var(--text-muted)' }
-              }
-            >
-              <Box className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">3D View</span>
-              {traceResult && traceResult.steps.length > 0 && (
-                <span
-                  className="rounded-full px-1.5 font-mono text-[11px]"
-                  style={{
-                    backgroundColor: 'var(--warn-soft)',
-                    color: 'var(--warn-text)',
-                  }}
-                >
-                  {traceResult.steps.length}
-                </span>
-              )}
-            </button>
           </div>
 
           <div
@@ -461,7 +489,6 @@ export function App() {
               ) : (
                 <PythonDebuggerPanel
                   lesson={lesson}
-                  sourceCode={currentCode}
                   traceResult={traceResult}
                   currentStepIndex={currentStepIndex}
                   onChangeStep={(idx) => {
@@ -480,26 +507,83 @@ export function App() {
             </div>
           </div>
 
-          {/* Right Pane: Monaco Python Editor + Test Runner */}
-          <div className="min-h-0 overflow-hidden">
-            <CodeEditorPane
-              lesson={lesson}
-              code={currentCode}
-              onChangeCode={updateCode}
-              customInput={currentCustomInput}
-              onChangeCustomInput={updateCustomInput}
-              stdinText={stdinText}
-              onChangeStdinText={setStdinText}
-              onRun={() => void handleRun()}
-              onSubmit={() => void handleSubmit()}
-              onReset={handleReset}
-              onDebugCurrentCode={handleDebugCurrentCode}
-              isExecuting={isExecuting}
-              executionResult={executionResult}
-              activeDebugLine={activeDebugLine}
-              activeDebugErrorLine={activeDebugErrorLine}
-              isDebugTraceCodeLoaded={isDebugCodeLoaded}
-            />
+          {/* Right Pane: Step Explanation (in 3D View) OR Monaco Python Editor + Test Runner */}
+          <div className="flex min-h-0 flex-col overflow-hidden">
+            {centerMode === 'debugger' && (
+              <div className="ui-surface ui-border flex shrink-0 items-center justify-between border-b px-3.5 py-2">
+                <div className="ui-subtle ui-border flex gap-1 rounded-lg border p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setRightPaneTab('explanation')}
+                    className="inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-bold transition"
+                    style={
+                      rightPaneTab === 'explanation'
+                        ? {
+                            backgroundColor: 'var(--warn)',
+                            color: '#ffffff',
+                          }
+                        : { color: 'var(--text-muted)' }
+                    }
+                  >
+                    <Layers className="h-3.5 w-3.5" />
+                    <span>Step Explanation</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRightPaneTab('editor')}
+                    className="inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-bold transition"
+                    style={
+                      rightPaneTab === 'editor'
+                        ? {
+                            backgroundColor: 'var(--accent)',
+                            color: '#ffffff',
+                          }
+                        : { color: 'var(--text-muted)' }
+                    }
+                  >
+                    <Code2 className="h-3.5 w-3.5" />
+                    <span>Python Editor</span>
+                  </button>
+                </div>
+                {traceResult && traceResult.steps.length > 0 && (
+                  <span className="ui-text-muted font-mono text-xs font-semibold">
+                    Step {currentStepIndex + 1}/{traceResult.steps.length}
+                  </span>
+                )}
+              </div>
+            )}
+
+            <div className="min-h-0 flex-1 overflow-hidden">
+              {centerMode === 'debugger' && rightPaneTab === 'explanation' ? (
+                <StepExplanationPanel
+                  sourceCode={currentCode}
+                  traceResult={traceResult}
+                  currentStepIndex={currentStepIndex}
+                  onLoadLessonDemoDebug={handleStartLessonDebug}
+                  onTraceCurrentCode={handleDebugCurrentCode}
+                  isTracing={isExecuting}
+                />
+              ) : (
+                <CodeEditorPane
+                  lesson={lesson}
+                  code={currentCode}
+                  onChangeCode={updateCode}
+                  customInput={currentCustomInput}
+                  onChangeCustomInput={updateCustomInput}
+                  stdinText={stdinText}
+                  onChangeStdinText={setStdinText}
+                  onRun={() => void handleRun()}
+                  onSubmit={() => void handleSubmit()}
+                  onReset={handleReset}
+                  onDebugCurrentCode={handleDebugCurrentCode}
+                  isExecuting={isExecuting}
+                  executionResult={executionResult}
+                  activeDebugLine={activeDebugLine}
+                  activeDebugErrorLine={activeDebugErrorLine}
+                  isDebugTraceCodeLoaded={isDebugCodeLoaded}
+                />
+              )}
+            </div>
           </div>
         </div>
       </div>
