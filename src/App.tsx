@@ -19,7 +19,8 @@ import { CodeEditorPane } from './components/CodeEditorPane';
 import { PythonDebuggerPanel } from './components/PythonDebuggerPanel';
 import { THEMES, useTheme } from './context/ThemeContext';
 
-const STORAGE_KEY = 'pydsa_completed_topics_v1';
+const STORAGE_KEY = 'dsa_macha_completed_topics_v1';
+const LEGACY_STORAGE_KEY = 'pydsa_completed_topics_v1';
 
 export function App() {
   const { theme, setThemeId } = useTheme();
@@ -29,7 +30,7 @@ export function App() {
 
   const [completedTopics, setCompletedTopics] = useState<Set<string>>(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
       if (raw) {
         return new Set(JSON.parse(raw) as string[]);
       }
@@ -254,7 +255,7 @@ export function App() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="ui-text text-base font-bold tracking-tight">
-                  PyDSA Studio
+                  DSA Macha
                 </span>
                 <span
                   className="hidden rounded-md border px-2 py-0.5 font-mono text-xs font-semibold sm:inline-block"

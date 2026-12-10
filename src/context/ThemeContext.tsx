@@ -17,7 +17,8 @@ export const THEMES: ThemeMeta[] = [
   { id: 'sandstone', name: 'Sandstone', swatch: '#f59e0b', monacoTheme: 'vs-dark', isDark: true },
 ];
 
-const THEME_STORAGE_KEY = 'pydsa_theme_v1';
+const THEME_STORAGE_KEY = 'dsa_macha_theme_v1';
+const LEGACY_THEME_STORAGE_KEY = 'pydsa_theme_v1';
 
 interface ThemeContextValue {
   theme: ThemeMeta;
@@ -32,7 +33,8 @@ const ThemeContext = createContext<ThemeContextValue>({
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [themeId, setThemeId] = useState<ThemeId>(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY) as ThemeId | null;
+      const saved = (localStorage.getItem(THEME_STORAGE_KEY) ??
+        localStorage.getItem(LEGACY_THEME_STORAGE_KEY)) as ThemeId | null;
       if (saved && THEMES.some((t) => t.id === saved)) return saved;
     } catch {
       // ignore
