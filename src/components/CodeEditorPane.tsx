@@ -236,7 +236,7 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
 
       {/* Output / Custom Input / Test Results Drawer */}
       <div className="ui-elevated ui-border flex h-64 shrink-0 flex-col border-t">
-        <div className="ui-border flex items-center justify-between border-b px-3.5 py-2">
+        <div className="ui-border flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
           <div className="flex items-center gap-1.5">
             {[
               { id: 'tests' as const, label: 'Test Results' },

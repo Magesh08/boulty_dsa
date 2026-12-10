@@ -6,10 +6,10 @@ import {
   Circle,
   Dices,
   FolderGit2,
+  Heart,
   Layers,
   Lightbulb,
   Search,
-  Sparkles,
   Terminal,
 } from 'lucide-react';
 import {
@@ -130,7 +130,7 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
   };
 
   return (
-    <aside className="ui-surface ui-border flex h-full w-[328px] shrink-0 flex-col border-r">
+    <aside className="ui-surface ui-border flex h-full w-[280px] shrink-0 flex-col border-r">
       {/* Header + Mode Tabs */}
       <div className="ui-border border-b p-3.5">
         <div className="ui-subtle ui-border grid grid-cols-2 gap-1 rounded-lg border p-1">
@@ -529,13 +529,10 @@ export const CurriculumSidebar: React.FC<CurriculumSidebarProps> = ({
       </nav>
 
       <div className="ui-subtle ui-border border-t px-4 py-3 text-xs">
-        <div className="flex items-center gap-1.5 font-semibold" style={{ color: 'var(--warn-text)' }}>
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>100% Python-First Curriculum</span>
+        <div className="ui-text-muted flex items-center justify-center gap-1.5 font-medium">
+          <span>build by boulty</span>
+          <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" aria-hidden="true" />
         </div>
-        <p className="ui-text-muted mt-0.5 leading-relaxed">
-          {TOPIC_GROUPS.length} DSA Topics ({ROADMAP_PROBLEMS.length} Problems) + {GUIDE_MODULES.length} Course Modules ({CURRICULUM_LESSONS.length} Guides).
-        </p>
       </div>
     </aside>
   );

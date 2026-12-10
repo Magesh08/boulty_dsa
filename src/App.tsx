@@ -402,10 +402,10 @@ export function App() {
           />
         </div>
 
-        {/* Center + Right Split Workspace */}
-        <div className="grid min-w-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-12">
-          {/* Center Pane: Lesson OR Synchronized Python Debugger */}
-          <div className="ui-border flex min-h-0 flex-col overflow-hidden border-b lg:col-span-6 lg:border-b-0 lg:border-r">
+        {/* Center + Right Split Workspace (wider center for reading & 3D view) */}
+        <div className="grid min-w-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
+          {/* Center Pane: Lesson OR 3D View */}
+          <div className="ui-border flex min-h-0 flex-col overflow-hidden border-b lg:border-b-0 lg:border-r">
             {reviewQueue && (
               <div
                 className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2 text-xs"
@@ -481,7 +481,7 @@ export function App() {
           </div>
 
           {/* Right Pane: Monaco Python Editor + Test Runner */}
-          <div className="min-h-0 overflow-hidden lg:col-span-6">
+          <div className="min-h-0 overflow-hidden">
             <CodeEditorPane
               lesson={lesson}
               code={currentCode}
