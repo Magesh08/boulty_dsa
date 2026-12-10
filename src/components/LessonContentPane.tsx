@@ -286,7 +286,7 @@ export const LessonContentPane: React.FC<LessonContentPaneProps> = ({
             }}
           >
             <Zap className="h-4 w-4" />
-            Step-by-Step 3D Debug
+            Step-by-Step 3D View
           </button>
         </div>
 

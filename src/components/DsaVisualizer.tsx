@@ -1355,8 +1355,8 @@ const TreeVisualizer: React.FC<{ step: DebugStep; view3D: View3DMode }> = ({ ste
                       3D Visual animation synchronized with Python execution
                     </p>
                     <p className="ui-text-muted max-w-sm text-xs leading-relaxed">
-                      Click <strong style={{ color: 'var(--warn-text)' }}>Step-by-Step Visual Debug</strong> or{' '}
-                      <strong style={{ color: 'var(--warn-text)' }}>Debug</strong> to trace real Python states
+                      Click <strong style={{ color: 'var(--warn-text)' }}>Step-by-Step 3D View</strong> or{' '}
+                      <strong style={{ color: 'var(--warn-text)' }}>3D View</strong> to trace real Python states
                       slowly in 3D.
                     </p>
                   </div>

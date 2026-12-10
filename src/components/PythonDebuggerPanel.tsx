@@ -259,7 +259,7 @@ export const PythonDebuggerPanel: React.FC<PythonDebuggerPanelProps> = ({
                 className="text-xs font-bold uppercase tracking-wider"
                 style={{ color: 'var(--warn-text)' }}
               >
-                3D Python Execution Debugger
+                3D View
               </span>
               {traceResult?.truncated && (
                 <span

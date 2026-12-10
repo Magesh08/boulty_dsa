@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   BookOpen,
-  Bug,
+  Box,
   CheckCircle2,
   Loader2,
   Menu,
@@ -332,8 +332,8 @@ export function App() {
                   : { color: 'var(--text-muted)' }
               }
             >
-              <Bug className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Visual Debugger</span>
+              <Box className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">3D View</span>
               {traceResult && traceResult.steps.length > 0 && (
                 <span
                   className="rounded-full px-1.5 font-mono text-[11px]"

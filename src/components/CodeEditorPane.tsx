@@ -3,7 +3,7 @@ import Editor, { type OnMount } from '@monaco-editor/react';
 import type * as Monaco from 'monaco-editor';
 import {
   AlertTriangle,
-  Bug,
+  Box,
   CheckCircle2,
   Clock,
   Play,
@@ -147,7 +147,7 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
                 color: 'var(--warn-text)',
               }}
             >
-              Debug Trace Script
+              3D View Script
             </span>
           )}
         </div>
@@ -168,7 +168,7 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
             type="button"
             onClick={onDebugCurrentCode}
             disabled={isExecuting}
-            title="Trace Python execution step-by-step with sys.settrace"
+            title="Visualize Python execution step-by-step in 3D"
             className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-50"
             style={{
               backgroundColor: 'var(--warn-soft)',
@@ -176,8 +176,8 @@ export const CodeEditorPane: React.FC<CodeEditorPaneProps> = ({
               color: 'var(--warn-text)',
             }}
           >
-            <Bug className="h-3.5 w-3.5" />
-            Debug
+            <Box className="h-3.5 w-3.5" />
+            3D View
           </button>
 
           <button
